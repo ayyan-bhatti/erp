@@ -1,26 +1,187 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Mizan design tokens, after Al Sadu weaving: black, madder red and undyed wool.
+  Action is ink black. Sadu red is the brand mark and the active marker, used sparingly.
+  Status colours only describe state (paid / overdue / expiring) and always come with a label.
+*/
+@theme {
+  --font-sans: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-head), var(--font-ui), ui-sans-serif, sans-serif;
+
+  --color-paper: #f4f2ee;
+  --color-surface: #ffffff;
+  --color-sunken: #ece9e3;
+  --color-line: #e4e0d9;
+  --color-line-strong: #cec8bf;
+
+  --color-ink: #1b1918;
+  --color-ink-2: #4c4743;
+  --color-ink-3: #827a73;
+
+  --color-brand: #1b1918;
+  --color-brand-hover: #3a3532;
+  --color-brand-soft: #ebe7e1;
+  --color-brand-ink: #1b1918;
+
+  --color-sadu: #a3271c;
+  --color-sadu-soft: #f6e4e1;
+  --color-wool: #efe6d6;
+
+  --color-brass: #b8781a;
+  --color-brass-soft: #f6ecd8;
+
+  --color-ok: #23744a;
+  --color-ok-soft: #e3f1e8;
+  --color-warn: #93600b;
+  --color-warn-soft: #fbefd6;
+  --color-bad: #b3261e;
+  --color-bad-soft: #fbe6e3;
+
+  --color-side: #191715;
+  --color-side-2: #262321;
+  --color-side-ink: #d8d2cb;
+
+  /* Chart series: Gulf blue and desert ochre (validated: CVD + contrast on white) */
+  --color-series-1: #00789e;
+  --color-series-2: #b8781a;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 6px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  font-feature-settings: "cv11";
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+/* Figures that must line up in columns */
+.num {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+/* Form controls draw their own focus ring */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+/* Tables */
+.tbl {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.tbl th {
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--color-ink-3);
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-line-strong);
+  white-space: nowrap;
+  z-index: 1;
+}
+.tbl td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: middle;
+}
+.tbl tbody tr:last-child td {
+  border-bottom: 0;
+}
+.tbl tbody tr.clickable:hover td {
+  background: #f8f6f3;
+  cursor: pointer;
+}
+.tbl tfoot td {
+  padding: 10px 12px;
+  border-top: 1px solid var(--color-line-strong);
+  font-weight: 600;
+}
+.tbl .r {
+  text-align: right;
+}
+
+/* Print: only the document */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  body {
+    background: white;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+  }
+  .app-main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
+
+/* Dropdown chevron for <Select>; kept in CSS because a data-URL can't live in a class name. */
+select.select-chevron {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237b827d' stroke-width='2'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+}
+
+/* Al Sadu band: the triangle border woven along the edge of a Bedouin tent panel. */
+.sadu-band {
+  height: 8px;
+  background-color: var(--color-wool);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='8'><path d='M0 8 L8 0 L16 8 Z' fill='%23a3271c'/><path d='M4 8 L8 4 L12 8 Z' fill='%23191715'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 16px 8px;
 }
